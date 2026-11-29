@@ -99,26 +99,25 @@ a{color:var(--gold)}
   <label>Paniers utilisables en même temps<input data-k="paniers" type="text" inputmode="decimal"></label>
 </div>
 <p class="muted">Ces chiffres viennent de la fiche du fabricant de votre friteuse, pas d'une moyenne.</p>
-<h2><span class="n">2</span>Vos produits frits</h2>
-<p class="muted">Quantité par panier : ce que vous mettez sans faire chuter la cuisson (fiche du fabricant, puis vos essais). Temps : de la mise en cuve à la sortie, égouttage compris.</p>
-<div class="tab"><table><thead><tr><th>Produit</th><th>Portions par panier</th><th>Temps par panier (min)</th><th>Portions par heure, 1 panier</th></tr></thead><tbody><tr><td><input data-k="r0c0" type="text" aria-label="Produit, ligne 1"></td><td><input data-k="r0c1" type="text" inputmode="decimal" aria-label="Portions par panier, ligne 1"></td><td><input data-k="r0c2" type="text" inputmode="decimal" aria-label="Temps par panier (min), ligne 1"></td><td class="calc" id="COMMIS-r0c3"></td></tr><tr><td><input data-k="r1c0" type="text" aria-label="Produit, ligne 2"></td><td><input data-k="r1c1" type="text" inputmode="decimal" aria-label="Portions par panier, ligne 2"></td><td><input data-k="r1c2" type="text" inputmode="decimal" aria-label="Temps par panier (min), ligne 2"></td><td class="calc" id="COMMIS-r1c3"></td></tr><tr><td><input data-k="r2c0" type="text" aria-label="Produit, ligne 3"></td><td><input data-k="r2c1" type="text" inputmode="decimal" aria-label="Portions par panier, ligne 3"></td><td><input data-k="r2c2" type="text" inputmode="decimal" aria-label="Temps par panier (min), ligne 3"></td><td class="calc" id="COMMIS-r2c3"></td></tr><tr><td><input data-k="r3c0" type="text" aria-label="Produit, ligne 4"></td><td><input data-k="r3c1" type="text" inputmode="decimal" aria-label="Portions par panier, ligne 4"></td><td><input data-k="r3c2" type="text" inputmode="decimal" aria-label="Temps par panier (min), ligne 4"></td><td class="calc" id="COMMIS-r3c3"></td></tr><tr><td><input data-k="r4c0" type="text" aria-label="Produit, ligne 5"></td><td><input data-k="r4c1" type="text" inputmode="decimal" aria-label="Portions par panier, ligne 5"></td><td><input data-k="r4c2" type="text" inputmode="decimal" aria-label="Temps par panier (min), ligne 5"></td><td class="calc" id="COMMIS-r4c3"></td></tr><tr><td><input data-k="r5c0" type="text" aria-label="Produit, ligne 6"></td><td><input data-k="r5c1" type="text" inputmode="decimal" aria-label="Portions par panier, ligne 6"></td><td><input data-k="r5c2" type="text" inputmode="decimal" aria-label="Temps par panier (min), ligne 6"></td><td class="calc" id="COMMIS-r5c3"></td></tr></tbody></table></div>
-<p class="muted">Mesurez aussi le temps d'attente entre deux paniers, quand l'huile doit remonter en température : il compte dans votre cadence.</p>
-<h2><span class="n">3</span>Votre coup de feu</h2>
+<h2><span class="n">2</span>Votre coup de feu, produit par produit</h2>
 <div class="champs">
-  <label>Couverts à sortir<input data-k="couverts" type="text" inputmode="decimal"></label>
   <label>Durée du coup de feu (min)<input data-k="duree" type="text" inputmode="decimal"></label>
-  <label>Couverts avec au moins un produit frit<input data-k="part" type="text" inputmode="decimal"></label>
 </div>
+<p class="muted">Portions par panier : ce que vous mettez sans faire chuter la cuisson (fiche du fabricant, puis vos essais). Cycle complet : de la mise en cuve au panier suivant, égouttage et remontée de l'huile en température compris. Portions à sortir : ce qui part pendant le coup de feu ; un couvert tenders et frites compte une portion de chaque.</p>
+<div class="tab"><table><thead><tr><th>Produit</th><th>Portions par panier</th><th>Cycle complet par panier (min)</th><th>Portions à sortir pendant le coup de feu</th><th>Paniers à lancer</th><th>Minutes de panier</th></tr></thead><tbody><tr><td><input data-k="r0c0" type="text" aria-label="Produit, ligne 1"></td><td><input data-k="r0c1" type="text" inputmode="decimal" aria-label="Portions par panier, ligne 1"></td><td><input data-k="r0c2" type="text" inputmode="decimal" aria-label="Cycle complet par panier (min), ligne 1"></td><td><input data-k="r0c3" type="text" inputmode="decimal" aria-label="Portions à sortir pendant le coup de feu, ligne 1"></td><td class="calc" id="COMMIS-r0c4"></td><td class="calc" id="COMMIS-r0c5"></td></tr><tr><td><input data-k="r1c0" type="text" aria-label="Produit, ligne 2"></td><td><input data-k="r1c1" type="text" inputmode="decimal" aria-label="Portions par panier, ligne 2"></td><td><input data-k="r1c2" type="text" inputmode="decimal" aria-label="Cycle complet par panier (min), ligne 2"></td><td><input data-k="r1c3" type="text" inputmode="decimal" aria-label="Portions à sortir pendant le coup de feu, ligne 2"></td><td class="calc" id="COMMIS-r1c4"></td><td class="calc" id="COMMIS-r1c5"></td></tr><tr><td><input data-k="r2c0" type="text" aria-label="Produit, ligne 3"></td><td><input data-k="r2c1" type="text" inputmode="decimal" aria-label="Portions par panier, ligne 3"></td><td><input data-k="r2c2" type="text" inputmode="decimal" aria-label="Cycle complet par panier (min), ligne 3"></td><td><input data-k="r2c3" type="text" inputmode="decimal" aria-label="Portions à sortir pendant le coup de feu, ligne 3"></td><td class="calc" id="COMMIS-r2c4"></td><td class="calc" id="COMMIS-r2c5"></td></tr><tr><td><input data-k="r3c0" type="text" aria-label="Produit, ligne 4"></td><td><input data-k="r3c1" type="text" inputmode="decimal" aria-label="Portions par panier, ligne 4"></td><td><input data-k="r3c2" type="text" inputmode="decimal" aria-label="Cycle complet par panier (min), ligne 4"></td><td><input data-k="r3c3" type="text" inputmode="decimal" aria-label="Portions à sortir pendant le coup de feu, ligne 4"></td><td class="calc" id="COMMIS-r3c4"></td><td class="calc" id="COMMIS-r3c5"></td></tr><tr><td><input data-k="r4c0" type="text" aria-label="Produit, ligne 5"></td><td><input data-k="r4c1" type="text" inputmode="decimal" aria-label="Portions par panier, ligne 5"></td><td><input data-k="r4c2" type="text" inputmode="decimal" aria-label="Cycle complet par panier (min), ligne 5"></td><td><input data-k="r4c3" type="text" inputmode="decimal" aria-label="Portions à sortir pendant le coup de feu, ligne 5"></td><td class="calc" id="COMMIS-r4c4"></td><td class="calc" id="COMMIS-r4c5"></td></tr><tr><td><input data-k="r5c0" type="text" aria-label="Produit, ligne 6"></td><td><input data-k="r5c1" type="text" inputmode="decimal" aria-label="Portions par panier, ligne 6"></td><td><input data-k="r5c2" type="text" inputmode="decimal" aria-label="Cycle complet par panier (min), ligne 6"></td><td><input data-k="r5c3" type="text" inputmode="decimal" aria-label="Portions à sortir pendant le coup de feu, ligne 6"></td><td class="calc" id="COMMIS-r5c4"></td><td class="calc" id="COMMIS-r5c5"></td></tr></tbody></table></div>
+<h2><span class="n">3</span>La comparaison</h2>
 <div class="carte or">
-  <div class="total"><span>Portions frites à sortir par heure</span><span class="v" id="COMMIS-besoin">…</span></div>
-  <p class="muted">Couverts avec un produit frit × 60 ÷ durée du coup de feu. Si un couvert compte deux produits frits (tenders et frites), comptez-le deux fois.</p>
+  <div class="total"><span>Minutes de panier nécessaires</span><span class="v" id="COMMIS-besoin">…</span></div>
+  <div class="total"><span>Minutes de panier disponibles</span><span class="v" id="COMMIS-dispo">…</span></div>
+  <p id="COMMIS-verdict" style="font-weight:800;margin-top:10px"></p>
 </div>
-<h2><span class="n">4</span>La comparaison</h2>
 <div class="carte">
-  <p>Pour chaque produit : <span class="formule">portions par heure = portions par panier × 60 ÷ temps par panier</span></p>
-  <p>Multipliez par le nombre de paniers que vous pouvez vraiment faire tourner pour ce produit. Si le total de vos produits reste sous le besoin par heure, la file s'allonge.</p>
+  <p><span class="formule">Paniers à lancer = portions à sortir ÷ portions par panier</span>, arrondi au panier supérieur.</p>
+  <p><span class="formule">Minutes de panier = paniers à lancer × cycle complet</span></p>
+  <p><span class="formule">Minutes disponibles = paniers utilisables en même temps × durée du coup de feu</span></p>
+  <p class="muted">Un panier ne fait qu'un produit à la fois : on additionne les minutes de tous les produits, jamais leurs portions. Si les minutes nécessaires dépassent les minutes disponibles, la file s'allonge. Même en dessous, gardez de la marge : les commandes n'arrivent pas régulièrement.</p>
 </div>
-<h2><span class="n">5</span>Si ça ne passe pas</h2>
+<h2><span class="n">4</span>Si ça ne passe pas</h2>
 <div class="grille">
   <div class="carte"><h3>S'équiper</h3><p class="muted">Une cuve ou des paniers de plus, avant le service, pas pendant.</p></div>
   <div class="carte"><h3>Répartir</h3><p class="muted">Sortir de la friteuse un produit qui peut passer ailleurs.</p></div>
@@ -132,12 +131,17 @@ a{color:var(--gold)}
 </div>
 </main>
 <script>window.recalc=function(){function n(v){v=(v||'').toString().replace(/\s/g,'').replace(',','.');var x=parseFloat(v);return isFinite(x)?x:null}function f(x,d){return x==null?'':x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})}function v(k){var e=document.querySelector('input[data-k="'+k+'"]');return e?n(e.value):null}
-for(var r=0;r<6;r++){var p=v('r'+r+'c1'),t=v('r'+r+'c2');document.getElementById('COMMIS-r'+r+'c3').textContent=(p!=null&&t)?f(p*60/t,0):''}
-var c=v('part'),d=v('duree');document.getElementById('COMMIS-besoin').textContent=(c!=null&&d)?f(c*60/d,0):'…'};</script>
+var tot=0,ok=false;for(var r=0;r<6;r++){var p=v('r'+r+'c1'),t=v('r'+r+'c2'),q=v('r'+r+'c3'),nb=null,mn=null;
+if(p&&t!=null&&q!=null){nb=Math.ceil(q/p);mn=nb*t;tot+=mn;ok=true}
+document.getElementById('COMMIS-r'+r+'c4').textContent=nb==null?'':f(nb,0);document.getElementById('COMMIS-r'+r+'c5').textContent=mn==null?'':f(mn,0)+' min'}
+var pa=v('paniers'),d=v('duree'),dispo=(pa&&d)?pa*d:null;
+document.getElementById('COMMIS-besoin').textContent=ok?f(tot,0)+' min':'…';
+document.getElementById('COMMIS-dispo').textContent=dispo==null?'…':f(dispo,0)+' min';
+var ve=document.getElementById('COMMIS-verdict');ve.textContent=(ok&&dispo!=null)?(tot>dispo?'Ça ne passe pas : il manque '+f(tot-dispo,0)+' minutes de panier.':'Ça passe, avec '+f(dispo-tot,0)+' minutes de marge.'):''};</script>
 <script>
 (function(){
   var cle='cadeau-'+document.body.dataset.mot;
-  function lire(){try{return JSON.parse(localStorage.getItem(cle)||'{}')}catch(e){return {}}}
+  function lire(){try{var o=JSON.parse(localStorage.getItem(cle)||'{}');return (o&&typeof o==='object'&&!Array.isArray(o))?o:{}}catch(e){return {}}}
   function ecrire(o){try{localStorage.setItem(cle,JSON.stringify(o))}catch(e){}}
   var etat=lire();
   document.querySelectorAll('input[data-k]').forEach(function(i){

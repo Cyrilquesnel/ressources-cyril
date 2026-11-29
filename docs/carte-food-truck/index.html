@@ -109,7 +109,7 @@ a{color:var(--gold)}
 <script>
 (function(){
   var cle='cadeau-'+document.body.dataset.mot;
-  function lire(){try{return JSON.parse(localStorage.getItem(cle)||'{}')}catch(e){return {}}}
+  function lire(){try{var o=JSON.parse(localStorage.getItem(cle)||'{}');return (o&&typeof o==='object'&&!Array.isArray(o))?o:{}}catch(e){return {}}}
   function ecrire(o){try{localStorage.setItem(cle,JSON.stringify(o))}catch(e){}}
   var etat=lire();
   document.querySelectorAll('input[data-k]').forEach(function(i){

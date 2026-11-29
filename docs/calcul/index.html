@@ -93,7 +93,6 @@ a{color:var(--gold)}
 
 <div class="champs">
   <label>Plat<input data-k="plat" type="text"></label>
-  <label>Nombre de portions de la recette<input data-k="portions" type="text" inputmode="decimal"></label>
   <label>Prix de vente HT d'une portion (€)<input data-k="prix" type="text" inputmode="decimal"></label>
   <label>Date des prix d'achat<input data-k="date" type="text"></label>
 </div>
@@ -130,15 +129,15 @@ a{color:var(--gold)}
 </div>
 </main>
 <script>window.recalc=function(){function n(v){v=(v||'').toString().replace(/\s/g,'').replace(',','.');var x=parseFloat(v);return isFinite(x)?x:null}function f(x,d){return x==null?'':x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})}function v(k){var e=document.querySelector('input[data-k="'+k+'"]');return e?n(e.value):null}
-var t=0,ok=false;for(var r=0;r<10;r++){var p=v('r'+r+'c2'),q=v('r'+r+'c3');var u=((document.querySelector('input[data-k="r'+r+'c4"]')||{}).value||'').toLowerCase().trim();var c=null;
-if(p!=null&&q!=null){c=(u.indexOf('pi')===0)?p*q:p*q/1000;t+=c;ok=true}
-document.getElementById('CALCUL-r'+r+'c5').textContent=c==null?'':f(c,2)+' €'}
+var t=0,ok=false;for(var r=0;r<10;r++){var p=v('r'+r+'c2'),q=v('r'+r+'c3');var u=((document.querySelector('input[data-k="r'+r+'c4"]')||{}).value||'').toLowerCase().trim();var c=null,mode=/^(kg|kilo|l$|l |litre)/.test(u)?1000:(/^(p|pi|pc|pce|pièce|piece|u|unit)/.test(u)?1:0);
+if(p!=null&&q!=null&&mode){c=p*q/mode;t+=c;ok=true}
+document.getElementById('CALCUL-r'+r+'c5').textContent=c!=null?f(c,2)+' €':((p!=null&&q!=null)?'unité ?':'')}
 document.getElementById('CALCUL-total').textContent=ok?f(t,2)+' €':'… €';
 var pv=v('prix');document.getElementById('CALCUL-ratio').textContent=(ok&&pv)?f(t/pv*100,1)+' %':'… %'};</script>
 <script>
 (function(){
   var cle='cadeau-'+document.body.dataset.mot;
-  function lire(){try{return JSON.parse(localStorage.getItem(cle)||'{}')}catch(e){return {}}}
+  function lire(){try{var o=JSON.parse(localStorage.getItem(cle)||'{}');return (o&&typeof o==='object'&&!Array.isArray(o))?o:{}}catch(e){return {}}}
   function ecrire(o){try{localStorage.setItem(cle,JSON.stringify(o))}catch(e){}}
   var etat=lire();
   document.querySelectorAll('input[data-k]').forEach(function(i){
