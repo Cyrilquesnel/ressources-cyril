@@ -129,11 +129,12 @@ a{color:var(--gold)}
 </div>
 </main>
 <script>window.recalc=function(){function n(v){v=(v||'').toString().replace(/\s/g,'').replace(',','.');var x=parseFloat(v);return isFinite(x)?x:null}function f(x,d){return x==null?'':x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})}function v(k){var e=document.querySelector('input[data-k="'+k+'"]');return e?n(e.value):null}
-var t=0,ok=false;for(var r=0;r<10;r++){var p=v('r'+r+'c2'),q=v('r'+r+'c3');var u=((document.querySelector('input[data-k="r'+r+'c4"]')||{}).value||'').toLowerCase().trim();var c=null,mode=/^(kg|kilo|l$|l |litre)/.test(u)?1000:(/^(p|pi|pc|pce|pièce|piece|u|unit)/.test(u)?1:0);
+var t=0,ok=false,manque=[];for(var r=0;r<10;r++){var p=v('r'+r+'c2'),q=v('r'+r+'c3');var u=((document.querySelector('input[data-k="r'+r+'c4"]')||{}).value||'').toLowerCase().trim();var c=null,mode=/^(kg|kilo|l$|l |litre)/.test(u)?1000:(/^(p|pi|pc|pce|pièce|piece|u|unit)/.test(u)?1:0);
 if(p!=null&&q!=null&&mode){c=p*q/mode;t+=c;ok=true}
+var nom=((document.querySelector('input[data-k="r'+r+'c0"]')||{}).value||'').trim();if(c==null&&(p!=null||q!=null||nom))manque.push(r+1);
 document.getElementById('CALCUL-r'+r+'c5').textContent=c!=null?f(c,2)+' €':((p!=null&&q!=null)?'unité ?':'')}
-document.getElementById('CALCUL-total').textContent=ok?f(t,2)+' €':'… €';
-var pv=v('prix');document.getElementById('CALCUL-ratio').textContent=(ok&&pv)?f(t/pv*100,1)+' %':'… %'};</script>
+document.getElementById('CALCUL-total').textContent=manque.length?'incomplet (ligne '+manque.join(', ')+')':(ok?f(t,2)+' €':'… €');
+var pv=v('prix');document.getElementById('CALCUL-ratio').textContent=(ok&&pv&&!manque.length)?f(t/pv*100,1)+' %':'… %'};</script>
 <script>
 (function(){
   var cle='cadeau-'+document.body.dataset.mot;
