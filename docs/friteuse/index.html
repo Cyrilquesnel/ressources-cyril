@@ -130,6 +130,7 @@ a{color:var(--gold)}
   <span>Fiche gratuite, à adapter à votre établissement.</span>
 </div>
 </main>
+<footer style="text-align:center;padding:1rem;font-size:.875rem"><a href="https://luwiz.io/" style="color:inherit">Site réalisé par LUWIZ</a></footer>
 <script>window.recalc=function(){function n(v){v=(v||'').toString().replace(/\s/g,'').replace(',','.');var x=parseFloat(v);return isFinite(x)?x:null}function f(x,d){return x==null?'':x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})}function v(k){var e=document.querySelector('input[data-k="'+k+'"]');return e?n(e.value):null}
 var cycles=[],tot=0,ok=false;for(var r=0;r<6;r++){var p=v('r'+r+'c1'),t=v('r'+r+'c2'),q=v('r'+r+'c3'),nb=null,mn=null;
 if(p&&t!=null&&q!=null){nb=Math.ceil(q/p);mn=nb*t;tot+=mn;ok=true;for(var i=0;i<nb&&cycles.length<5000;i++)cycles.push(t)}

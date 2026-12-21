@@ -128,6 +128,7 @@ a{color:var(--gold)}
   <span>Fiche gratuite, à adapter à votre établissement.</span>
 </div>
 </main>
+<footer style="text-align:center;padding:1rem;font-size:.875rem"><a href="https://luwiz.io/" style="color:inherit">Site réalisé par LUWIZ</a></footer>
 <script>window.recalc=function(){function n(v){v=(v||'').toString().replace(/\s/g,'').replace(',','.');var x=parseFloat(v);return isFinite(x)?x:null}function f(x,d){return x==null?'':x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})}function v(k){var e=document.querySelector('input[data-k="'+k+'"]');return e?n(e.value):null}
 var t=0,ok=false,manque=[];for(var r=0;r<10;r++){var p=v('r'+r+'c2'),q=v('r'+r+'c3');var u=((document.querySelector('input[data-k="r'+r+'c4"]')||{}).value||'').toLowerCase().trim();var c=null,mode=/^(kg|kilo|l$|l |litre)/.test(u)?1000:(/^(p|pi|pc|pce|pièce|piece|u|unit)/.test(u)?1:0);
 if(p!=null&&q!=null&&mode){c=p*q/mode;t+=c;ok=true}
